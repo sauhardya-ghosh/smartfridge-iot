@@ -1,0 +1,50 @@
+SMARTFRIDGE - TERMINAL COMMANDS
+================================
+
+Before starting:
+1. Open VS Code in the smartfridge-starter project folder.
+2. Open three separate terminals (Terminal > New Terminal).
+3. In EACH terminal, go to the project folder and activate the virtual environment.
+
+Project folder (if you are using the default Downloads location):
+cd ~/Downloads/smartfridge-starter
+source .venv/bin/activate
+
+TERMINAL 1 - FASTAPI BACKEND
+----------------------------
+cd ~/Downloads/smartfridge-starter
+source .venv/bin/activate
+python -m uvicorn backend.main:app --reload
+
+Keep this terminal running.
+Backend address: http://127.0.0.1:8000
+API documentation: http://127.0.0.1:8000/docs
+
+TERMINAL 2 - STREAMLIT DASHBOARD
+--------------------------------
+cd ~/Downloads/smartfridge-starter
+source .venv/bin/activate
+streamlit run frontend/dashboard.py
+
+Keep this terminal running.
+Dashboard address: http://localhost:8501
+
+TERMINAL 3 - SENSOR SIMULATOR
+-----------------------------
+cd ~/Downloads/smartfridge-starter
+source .venv/bin/activate
+python scripts/simulate_sensor.py
+
+Keep this terminal running while you want simulated sensor readings.
+
+STOPPING A PROGRAM
+------------------
+To stop a program, click inside its terminal and press Control + C.
+
+IMPORTANT NOTES
+---------------
+- Run each service in its own separate terminal.
+- Do not close Terminal 1 while using the dashboard; the dashboard needs the backend.
+- Start Terminal 1 first, then Terminal 2, then Terminal 3.
+- If your project folder is not in Downloads, replace ~/Downloads/smartfridge-starter
+  with the actual path to your smartfridge-starter folder.

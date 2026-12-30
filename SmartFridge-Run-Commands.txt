@@ -1,0 +1,42 @@
+SMARTFRIDGE PROFESSIONAL — QUICK RUN GUIDE (macOS)
+
+You do NOT need to memorise these commands. Keep this file in your project folder or open it whenever you want to run SmartFridge.
+
+PROJECT FOLDER
+~/Downloads/smartfridge-professional
+
+FIRST-TIME SETUP (already completed if setup_macos.sh finished successfully)
+cd "$HOME/Downloads/smartfridge-professional"
+bash setup_macos.sh
+
+EVERY TIME YOU WANT TO RUN THE PROJECT
+Open the smartfridge-professional folder in VS Code. Open three separate terminals.
+
+TERMINAL 1 — BACKEND (start this first; keep it running)
+cd "$HOME/Downloads/smartfridge-professional"
+source .venv/bin/activate
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+TERMINAL 2 — DASHBOARD
+cd "$HOME/Downloads/smartfridge-professional"
+source .venv/bin/activate
+streamlit run frontend/dashboard.py
+
+TERMINAL 3 — SENSOR SIMULATOR
+cd "$HOME/Downloads/smartfridge-professional"
+source .venv/bin/activate
+python scripts/simulate_sensor.py
+
+OPEN IN YOUR BROWSER
+Dashboard: http://localhost:8501
+Backend API docs: http://127.0.0.1:8000/docs
+Backend health: http://127.0.0.1:8000/health
+
+STOPPING THE PROJECT
+Press Control + C in each of the three terminals.
+
+IMPORTANT
+- Start Terminal 1 before Terminals 2 and 3.
+- Leave all three terminals open while using the dashboard.
+- Do not run all three commands in the same terminal.
+- Your confirmed project location is Downloads/smartfridge-professional.
